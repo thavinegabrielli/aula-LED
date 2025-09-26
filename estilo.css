@@ -1,0 +1,103 @@
+:root{
+  --bg: #0f172a;        /* fundo escuro */
+  --card: #0b1220;
+  --text: #e6eef8;
+  --accent-green: #22c55e;
+  --accent-red: #ef4444;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{
+  background: linear-gradient(180deg, #071028 0%, #0f1730 100%);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+/* Container central */
+.page{
+  width:100%;
+  max-width:720px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:16px;
+  padding:36px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+}
+
+/* Lâmpada (emoji) */
+.lamp-wrapper{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lamp{
+  font-size:10rem;               /* emoji grande */
+  line-height:1;
+  transform-origin:center;
+  transition: transform 220ms ease, filter 360ms ease;
+  filter: grayscale(100%) brightness(0.55);
+  will-change: transform, filter;
+  user-select:none;
+}
+
+/* quando ligado */
+.lamp.on{
+  filter: none;
+  transform: scale(1.02);
+  text-shadow: 0 6px 20px rgba(255,223,83,0.25), 0 0 50px rgba(255,223,83,0.15);
+}
+
+/* brilho em volta do container */
+.glow{
+  animation: pulseGlow 1.6s ease-in-out infinite;
+}
+
+/* status texto */
+.status{
+  margin:0;
+  color: #cfe9cf;
+  font-weight:600;
+  letter-spacing:0.2px;
+}
+
+/* botões */
+.controls{display:flex;gap:14px;align-items:center}
+.btn{
+  border:0;
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  color:white;
+  min-width:120px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms;
+}
+.btn:active{transform: translateY(1px) scale(0.998)}
+.btn:focus{outline:3px solid rgba(255,255,255,0.06); outline-offset:3px}
+
+/* cores específicas */
+.btn-on{background:var(--accent-green)}
+.btn-off{background:var(--accent-red)}
+
+/* pequena melhoria visual com bordas translúcidas */
+.btn-on{border:1px solid rgba(255,255,255,0.03)}
+.btn-off{border:1px solid rgba(255,255,255,0.03)}
+
+/* animação do glow */
+@keyframes pulseGlow{
+  0%{ box-shadow: 0 0 0 rgba(255,223,83,0.06); transform: translateY(0) }
+  40%{ box-shadow: 0 0 60px rgba(255,223,83,0.20); transform: translateY(-2px) }
+  100%{ box-shadow: 0 0 0 rgba(255,223,83,0.06); transform: translateY(0) }
+}
+
+/* responsividade */
+@media (max-width:420px){
+  .lamp{ font-size:7.5rem }
+  .btn{ min-width:98px; padding:10px 14px }
+  .page{ padding:22px }
+}
